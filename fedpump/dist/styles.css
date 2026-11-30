@@ -100,3 +100,35 @@ dialog{border:0;padding:0}dialog::backdrop{background:#03101fd9;backdrop-filter:
 .success-close{margin:auto;justify-content:center}
 @keyframes success-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.enquiry-success{padding:42px 24px 32px}.success-mark{width:62px;height:62px;margin-bottom:23px}}
+
+/* SEO: the hero kicker sits inside the h1 so the main heading names the service and location. */
+.hero h1 .hero-eyebrow{font-family:'DM Sans','Segoe UI',sans-serif;text-transform:uppercase;color:#d7c5aa}
+.hero h1 .hero-eyebrow span{color:inherit}
+
+/* FAQ: crawlable answers to common pump repair questions. */
+.faq-section{background:var(--paper);border-top:1px solid #dce1d8}
+.faq-layout{display:grid;grid-template-columns:1fr 1.25fr;gap:100px;align-items:start}
+.faq-intro .eyebrow{font-size:8px;margin-bottom:22px;color:#9c7347}
+.faq-intro h2{font-size:39px}
+.faq-intro>p{font-size:12px;max-width:300px;margin-top:20px;line-height:1.9}
+.faq-intro .inline-link{margin-top:30px}
+.faq-list{border-top:1px solid var(--line)}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:22px 0;cursor:pointer;list-style:none}
+.faq-list summary::-webkit-details-marker{display:none}
+.faq-list summary h3{font-size:17px;letter-spacing:-.4px;line-height:1.45;transition:color .25s}
+.faq-list summary:hover h3{color:#9c7347}
+.faq-list summary svg{width:18px;height:18px;color:#9c7347;transition:transform .3s var(--ease)}
+.faq-list details[open] summary svg{transform:rotate(45deg)}
+.faq-answer{padding:0 42px 24px 0}
+.faq-answer p,.faq-answer li{font-size:13px;line-height:1.85}
+.faq-answer ul{margin:12px 0 0;padding-left:18px;color:#657079}
+.faq-answer li+li{margin-top:8px}
+.faq-answer strong{color:var(--ink);font-weight:600}
+.faq-answer p a{color:var(--ink);text-decoration:underline;text-decoration-color:#be8850;text-underline-offset:3px}
+.faq-answer p a:hover{color:#9c7347}
+.faq-enquiry{margin-top:18px;color:var(--ink)}
+@media(min-width:851px){.faq-intro{position:sticky;top:140px}}
+@media(max-width:1150px){.faq-layout{gap:55px}}
+@media(max-width:850px){.faq-layout{grid-template-columns:1fr;gap:40px}.faq-intro h2{font-size:35px}}
+@media(max-width:600px){.faq-intro .eyebrow{font-size:7px}.faq-list summary{padding:19px 0;gap:16px}.faq-list summary h3{font-size:15px}.faq-answer{padding-right:0}.faq-answer p,.faq-answer li{font-size:12px}.footer-top nav{flex-wrap:wrap;row-gap:10px}}

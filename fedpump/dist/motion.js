@@ -20,8 +20,14 @@ let geometry = { viewport: innerHeight, page: 1, hero: hero.offsetHeight, proces
 // Preserve text nodes, spaces, highlighted spans and intentional line breaks.
 function splitHeading(heading) {
   if (heading.classList.contains('word-reveal')) return;
-  const name = heading.innerText.replace(/\s+/g, ' ').trim();
-  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+  // Source text (not innerText) keeps the hero kicker's original casing for screen readers.
+  const copy = heading.cloneNode(true);
+  copy.querySelectorAll('br').forEach(lineBreak => lineBreak.replaceWith(' '));
+  const name = copy.textContent.replace(/\s+/g, ' ').trim();
+  // The hero kicker keeps its own fade-in instead of the word-by-word reveal.
+  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT, {
+    acceptNode: node => node.parentElement.closest('.hero-eyebrow') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+  });
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   let order = 0;

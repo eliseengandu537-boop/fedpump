@@ -30,6 +30,7 @@ Run `npm run check` for JavaScript syntax validation. Development dependencies s
 - `dist/assets/`: original logo and photographs extracted from the supplied company profile, plus the approved looping hero video.
 - `dist/privacy-policy.html` and `dist/privacy.css`: privacy policy, linked from the homepage footer, enquiry form and project assistant. The page explains the enquiry workflows and the owner's confirmation that enquiries are used only to reply and arrange work. Review this policy whenever providers, tracking or enquiry handling change.
 - `scripts/prepare-favicons.mjs`: run with Node to regenerate square PNG icons, the Apple touch icon and the multi-size ICO from the existing company logo. These files are deployed at stable root URLs; Google decides when to refresh the search-result icon.
+- `scripts/prepare-og-image.mjs`: run with Node to regenerate `dist/assets/og-image.jpg`, the 1200×630 image shown when the site is shared on WhatsApp, Facebook, LinkedIn or X. It reuses the workshop photo, logo and bundled fonts. Re-run it if the phone number or headline changes.
 
 The enquiry form sends submissions through FormSubmit to fedpump@outlook.com. The guided project assistant opens the visitor's email application with a prepared draft for the visitor to send. The assistant does not use a live AI model, send messages, or store lead details on a server. Manrope and DM Sans are bundled locally, with their font licences, so the site makes no external font requests.
 
@@ -37,7 +38,15 @@ Company facts and contact details are based on the supplied profile. No ISO cert
 
 ## Google Search and Google Maps
 
-The primary website is **https://www.fedpump.com/**. The homepage canonical URL, social previews, `LocalBusiness` / `WebSite` / `WebPage` structured data, `dist/robots.txt`, and `dist/sitemap.xml` all use this domain. If the domain changes, update these together. The sitemap lists the homepage and privacy policy; section anchors are not separate pages. Opening hours were confirmed by the owner as 24 hours every day.
+The primary website is **https://www.fedpump.com/**. The homepage canonical URL, social previews, `LocalBusiness` / `WebSite` / `WebPage` / `FAQPage` structured data, `dist/robots.txt`, `dist/sitemap.xml`, `dist/llms.txt` and the `fedpump.vercel.app` redirect in both `vercel.json` files all use this domain. If the domain changes, update these together. The sitemap lists the homepage (with its images) and privacy policy; section anchors are not separate pages. Update each `<lastmod>` date when that page's content changes. Opening hours were confirmed by the owner as 24 hours every day.
+
+SEO notes for editors:
+
+- The homepage `<h1>` includes the small gold line above the headline ("Pump repairs & refurbishment in Boksburg"), so the main heading names the service and town. Keep a service and location in it if the wording changes.
+- The FAQ section (`#faq`) is mirrored in the `FAQPage` JSON-LD in the page `<head>`. When a question or answer changes, edit both so they match. Only state facts the owner has confirmed.
+- The four service descriptions in `dist/app.js` also appear in the FAQ and in the `hasOfferCatalog` structured data. Keep the three in step.
+- `dist/llms.txt` is a plain-text summary of the business for AI assistants. Keep its contact details and services in step with the homepage.
+- On Vercel, requests to `fedpump.vercel.app` permanently redirect to `https://www.fedpump.com/`, so search engines index only one copy of the site. Files under `/assets/` are cached by browsers for a week; give a replaced image a new file name if it must update immediately.
 
 Publishing these files prepares the website for indexing. It does not claim the Google Business Profile, verify Search Console ownership, or guarantee indexing or ranking.
 

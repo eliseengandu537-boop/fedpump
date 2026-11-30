@@ -3,5 +3,29 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": "fedpump/dist"
+  "outputDirectory": "fedpump/dist",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "fedpump.vercel.app"
+        }
+      ],
+      "destination": "https://www.fedpump.com/:path*",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    }
+  ]
 }

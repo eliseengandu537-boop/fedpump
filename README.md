@@ -2,7 +2,7 @@
 
 Fedpump company website. The website files are in `fedpump/dist/`.
 
-Live website: https://fedpump.vercel.app
+Live website: https://www.fedpump.com (https://fedpump.vercel.app redirects there)
 
 ## View locally
 
