@@ -6,6 +6,28 @@
   "outputDirectory": "dist",
   "redirects": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "fedpump.vercel.app"
+        }
+      ],
+      "destination": "https://www.fedpump.com/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "host",
+          "value": "fedpump.vercel.app"
+        }
+      ],
+      "destination": "https://www.fedpump.com/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
